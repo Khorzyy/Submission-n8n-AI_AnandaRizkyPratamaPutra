@@ -32,6 +32,9 @@ Halaman ini mencatat seluruh peserta yang telah berhasil menyelesaikan tugas dan
 | 16 | Dyaksa | [@xxdyaksaa](https://github.com/xxdyaksaa) | [submissions/10121001_Dyaksa.md](submissions/10121001_Dyaksa.md) | Verified |
 | 17 | Muhammad Ridho Darmawan | - | [submissions/4112759201250006_Muhammad_Ridho_Darmawan](submissions/4112759201250006_Muhammad_Ridho_Darmawan) | Verified |
 | 18 | Nindy Faoziyah | [@nindyfaoziyah](https://github.com/nindyfaoziyah) | [submissions/P2_Nindy_Faoziyah.md](submissions/P2_Nindy_Faoziyah.md) | Verified |
+| 19 | Zaidan fikry al hadi | [@zaidanfikryalhadi2008-git](https://github.com/zaidanfikryalhadi2008-git) | [submissions/10526015_ZaidanFikryAlhadi.md](submissions/10526015_ZaidanFikryAlhadi.md) | Verified |
+| 20 | Zaidan fikry alhadi | [@- **URL Repositori Tugas**:](https://github.com/- **URL Repositori Tugas**:) | [submissions/10526015_Zaidan_Fikry_Alhadi.md](submissions/10526015_Zaidan_Fikry_Alhadi.md) | Verified |
+| 21 | Zaidan fikry al hadi | [@https://github.com/zaidanfikryalhadi2008-gif](https://github.com/https://github.com/zaidanfikryalhadi2008-gif) | [submissions/10526015_Zaidanfikryalhadi.md](submissions/10526015_Zaidanfikryalhadi.md) | Verified |
 
 ---
 
