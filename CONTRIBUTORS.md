@@ -38,6 +38,8 @@ Halaman ini mencatat seluruh peserta yang telah berhasil menyelesaikan tugas dan
 | 22 | Nindy Faoziyah | [@nindyfaoziyah](https://github.com/nindyfaoziyah) | [submissions/4112755201240069_Nindy Faoziyah.md](submissions/4112755201240069_Nindy Faoziyah.md) | Verified |
 | 23 | Muhammad Ridho Darmawan | [@rydhoff](https://github.com/Rydhoff) | [submissions/4112759201250006_Muhammad Ridho Darmawan.md](submissions/4112759201250006_Muhammad Ridho Darmawan.md) | Verified |
 | 24 | Ananda Rizky Pratama Putra | [@Khorzyy](https://github.com/Khorzyy) | [submissions/10126173_AnandaRizkyPratamaPutra.md](submissions/10126173_AnandaRizkyPratamaPutra.md) | Verified |
+| 25 | Ghaisani Alaika Zahra | [@ghaisanialaika](https://github.com/ghaisanialaika) | [submissions/226412045_Ghaisani_Alaika_Zahra.md](submissions/226412045_Ghaisani_Alaika_Zahra.md) | Verified |
+| 26 | Ghaisani Alaika Zahra | [@ghaisanialaika](https://github.com/ghaisanialaika) | [submissions/ghaisani-alaika-zahra](submissions/ghaisani-alaika-zahra) | Verified |
 
 ---
 
