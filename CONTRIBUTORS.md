@@ -43,6 +43,7 @@ Halaman ini mencatat seluruh peserta yang telah berhasil menyelesaikan tugas dan
 | 27 | Muhammad Farrel Rasendriya Raharja | [@FarrelRaharja](https://github.com/FarrelRaharja) | [submissions/10125076_Muhammad Farrel R.md](submissions/10125076_Muhammad Farrel R.md) | Verified |
 | 28 | Raka adiputra irwan | [@Rak4ai](https://github.com/Rak4ai) | [submissions/10126271_Raka_adiputra_irwan.md](submissions/10126271_Raka_adiputra_irwan.md) | Verified |
 | 29 | Helmi Dhiaz | - | [submissions/20250810094_Helmi_Dhiaz](submissions/20250810094_Helmi_Dhiaz) | Verified |
+| 30 | Muhammad Fahmi Faturrahman | [@mfahmiftrrahman8](https://github.com/mfahmiftrrahman8) | [submissions/2607337_Muhammad Fahmi Faturrahman.md](submissions/2607337_Muhammad Fahmi Faturrahman.md) | Verified |
 
 ---
 
