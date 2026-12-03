@@ -40,6 +40,7 @@ Halaman ini mencatat seluruh peserta yang telah berhasil menyelesaikan tugas dan
 | 24 | Ananda Rizky Pratama Putra | [@Khorzyy](https://github.com/Khorzyy) | [submissions/10126173_AnandaRizkyPratamaPutra.md](submissions/10126173_AnandaRizkyPratamaPutra.md) | Verified |
 | 25 | Ghaisani Alaika Zahra | [@ghaisanialaika](https://github.com/ghaisanialaika) | [submissions/226412045_Ghaisani_Alaika_Zahra.md](submissions/226412045_Ghaisani_Alaika_Zahra.md) | Verified |
 | 26 | Ghaisani Alaika Zahra | [@ghaisanialaika](https://github.com/ghaisanialaika) | [submissions/ghaisani-alaika-zahra](submissions/ghaisani-alaika-zahra) | Verified |
+| 27 | Muhammad Farrel Rasendriya Raharja | [@FarrelRaharja](https://github.com/FarrelRaharja) | [submissions/10125076_Muhammad Farrel R.md](submissions/10125076_Muhammad Farrel R.md) | Verified |
 
 ---
 
