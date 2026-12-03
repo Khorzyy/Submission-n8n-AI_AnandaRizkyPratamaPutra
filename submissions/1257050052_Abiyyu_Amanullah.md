@@ -28,6 +28,15 @@ Seiring berjalannya Study Jam dari Pertemuan 1 hingga Pertemuan 3, alur kerja ot
 - **Pertemuan 2 (Integrasi AI Persona Generator):** Mengembangkan alur kerja sebelumnya dengan menyisipkan node **Google Gemini** di antara proses *input* dan *output* untuk menghasilkan respons berbasis AI sesuai persona tertentu dari payload yang diterima.
 - **Pertemuan 3 (Logika Flow Control & Klasifikasi Sentimen):** Membangun sistem balasan otomatis ulasan pelanggan kafe menggunakan **Switch Node** untuk mengatur percabangan logika. Payload masuk dari **Input Webhook** dan **Format Input** dinilai terlebih dahulu oleh node **Reviewer (Gemini)** ke dalam empat kategori (`POSITIF`, `NETRAL`, `NEGATIF`, dan `SPAM`), lalu diarahkan ke jalur penanganan masing-masing—mulai dari pembuatan kode voucher acak untuk ulasan positif, balasan empatik untuk keluhan, hingga penolakan otomatis untuk pesan spam sebelum dikirim kembali melalui node **Respond**.
 
+### Pertemuan 2: Webhook Triggers & Data Transformation (AI Persona Generator)
+- **Tujuan Workflow**: Menyambungkan input data dari Webhook ke model AI Gemini supaya workflow bisa membalas request dari Hoppscotch secara otomatis dengan komentar yang sesuai input.
+- **Node Kunci yang Digunakan**: Webhook, Edit Fields, Google Gemini (`Message a model`), dan Respond to Webhook.
+- **Alur Kerja**:
+  1. **Webhook** menangkap data JSON berisi `Nama` dan `Hobi` yang dikirim lewat metode POST di Hoppscotch.
+  2. **Edit Fields** menggabungkan data tersebut memakai ekspresi `{{ $json.body.Nama }}` dan `{{ $json.body.Hobi }}` menjadi satu kalimat *prompt* utuh.
+  3. **Message a model (Gemini 3 Flash Preview)** membaca *prompt* tadi dan membuatkan komentar sesuai instruksi.
+  4. **Respond to Webhook** meneruskan hasil teks dari `{{ $json.content.parts[0].text }}` kembali sebagai balasan di Hoppscotch.
+
 ---
 
 ## 🌟 Refleksi & Kesan Belajar
