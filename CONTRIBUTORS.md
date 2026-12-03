@@ -26,6 +26,9 @@ Halaman ini mencatat seluruh peserta yang telah berhasil menyelesaikan tugas dan
 | 10 | Ariel Ponseka | [@imrealll](https://github.com/imrealll) | [submissions/10125040_Ariel_Ponseka.md](submissions/10125040_Ariel_Ponseka.md) | Verified |
 | 11 | Bagas Julian Hadgani Suty Prakoso | [@bagasjuliannn](https://github.com/bagasjuliannn) | [submissions/240611054_Bagas_Julian_Hadgani_Suty_Prakoso.md](submissions/240611054_Bagas_Julian_Hadgani_Suty_Prakoso.md) | Verified |
 | 12 | Muhammad Rizki Prasetya Adhyarahman | [@mykito09 https://github.com/mykito09](https://github.com/mykito09 https://github.com/mykito09) | [submissions/10126268_Muhammad_Rizki_Prasetya_Adhyarahman.md](submissions/10126268_Muhammad_Rizki_Prasetya_Adhyarahman.md) | Verified |
+| 13 | Kayla Hafidzah Firmansyah | [@KaylaHafidzahF](https://github.com/KaylaHafidzahF) | [submissions/184260024_Kayla_Hafidzah_Firmansyah.md](submissions/184260024_Kayla_Hafidzah_Firmansyah.md) | Verified |
+| 14 | Nindy Faoziyah | [@nindyfaoziyah](https://github.com/nindyfaoziyah) | [submissions/4112755201240069_Nindy_Faoziyah.md](submissions/4112755201240069_Nindy_Faoziyah.md) | Verified |
+| 15 | Muhammad Ridho Darmawan | [@rydhoff](https://github.com/Rydhoff) | [submissions/4112759201250006_Muhammad_Ridho_Darmawan.md](submissions/4112759201250006_Muhammad_Ridho_Darmawan.md) | Verified |
 
 ---
 
