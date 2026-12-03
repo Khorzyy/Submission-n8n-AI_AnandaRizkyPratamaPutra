@@ -4,7 +4,7 @@
 - **Nama Lengkap**: Muhammad Rizki Prasetya Adhyarahman
 - **NIM**: 10126268
 - **Program Studi**: Teknik Informatika
-- **Username GitHub**: mykito09 https://github.com/mykito09
+- **Username GitHub**: @mykito09 (https://github.com/mykito09)
 - **URL Repositori Tugas**: https://github.com/mykito09/GDGoC-n8n-StudyJam
 
 ---
