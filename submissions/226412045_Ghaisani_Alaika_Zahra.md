@@ -5,7 +5,7 @@
 - **NIM**: 226412045
 - **Program Studi**: Manajemen Teknologi Rekayasa
 - **Username GitHub**: [@ghaisanialaika](https://github.com/ghaisanialaika)
-- **URL Repositori Tugas**: https://github.com/ghaisanialaika/GDGoC-n8n-StudyJam
+- **URL Repositori Tugas**: [https://github.com/ghaisanialaika/GDGoC-n8n-StudyJam](https://github.com/ghaisanialaika/GDGoC-n8n-StudyJam)
 
 ---
 
@@ -14,11 +14,10 @@
 | Pertemuan | Topik Tugas | Tautan File Workflow (.json) | Bukti Eksekusi (Screenshot) | Status |
 | :---: | :--- | :---: | :---: | :---: |
 | **P1** | Pengenalan n8n & Workflow Automation Dasar | [P1_226412045_Ghaisani.json](https://github.com/ghaisanialaika/GDGoC-n8n-StudyJam/blob/main/Pertemuan%201/P1_226412045_Ghaisani.json) | [Bukti 1](https://github.com/ghaisanialaika/GDGoC-n8n-StudyJam/blob/main/Pertemuan%201/BUKTI-P1.png) • [Bukti 2](https://github.com/ghaisanialaika/GDGoC-n8n-StudyJam/blob/main/Pertemuan%201/BUKTI-P1B.png) • [Bukti 3](https://github.com/ghaisanialaika/GDGoC-n8n-StudyJam/blob/main/Pertemuan%201/BUKTI-P1C.png) | Selesai |
-
-| **P2** | Integrasi AI Gemini & Webhook Response | [P2_AI Persona Generator.json](https://github.com/ghaisanialaika/GDGoC-n8n-StudyJam/blob/main/Pertemuan%202/P2_AI%20Persona%20Generator.json) | [Bukti 1](https://github.com/ghaisanialaika/GDGoC-n8n-StudyJam/blob/main/Pertemuan%202/BUKTI-P2.png) | Selesai |
-| **P3** | Advanced API Integration & Error Handling | Belum | Belum | Belum |
-| **P4** | AI Agent & LLM Chain Automation di n8n | Belum | Belum | Belum |
-| **P5** | Capstone Final Project: Smart Autonomous AI | Belum | Belum | Belum |
+| **P2** | Webhook Triggers & Data Transformation | [P2_AI Persona Generator.json](https://github.com/ghaisanialaika/GDGoC-n8n-StudyJam/blob/main/Pertemuan%202/P2_AI%20Persona%20Generator.json) | [Bukti 1](https://github.com/ghaisanialaika/GDGoC-n8n-StudyJam/blob/main/Pertemuan%202/BUKTI-P2.png) | Selesai |
+| **P3** | Advanced API Integration & Error Handling | - | - | Belum |
+| **P4** | AI Agent & LLM Chain Automation di n8n | - | - | Belum |
+| **P5** | Capstone Final Project: Smart Autonomous AI | - | - | Belum |
 
 ---
 

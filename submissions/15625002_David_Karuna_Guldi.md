@@ -22,7 +22,6 @@
 ---
 
 ## 💡 Ringkasan & Solusi Otomasi (Workflow Highlights)
-Tuliskan penjelasan singkat mengenai alur kerja yang telah kamu bangun:
 - **Tujuan Workflow**:
   - **P1**: Webhook Aspirasi yang merapikan data pengirim dari Hoppscotch dan membalas otomatis.
   - **P2 (AI Persona Generator)**: Webhook menerima `Nama` dan `Hobi`, lalu Google Gemini membuat komentar singkat 1 paragraf dengan persona yang ramah.

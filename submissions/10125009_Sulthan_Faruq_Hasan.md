@@ -31,5 +31,5 @@
 
 ---
 
-## 📝 Refleksi & Kesan Belajar
+## 🌟 Refleksi & Kesan Belajar
 Melalui Pertemuan 1 n8n AI & Automation Study Jam bersama GDGoC Universitas Widyatama, saya mempelajari konsep dasar workflow automation menggunakan n8n, mulai dari cara membuat endpoint penerima data dengan node Webhook, memetakan dan memanipulasi variabel JSON secara dinamis di node Edit Fields, hingga mengembalikan hasil eksekusi secara langsung melalui Respond to Webhook.

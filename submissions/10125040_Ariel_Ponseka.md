@@ -24,7 +24,7 @@
 ## 💡 Ringkasan & Solusi Otomasi (Workflow Highlights)
 - **Tujuan Workflow**: Membangun alur kerja otomasi n8n berbasis Webhook untuk menerima permintaan HTTP POST, memproses data payload (berupa Nama dan Pesan) secara otomatis menggunakan node Edit Fields, serta mengembalikan pesan balasan kepada client pengirim.
 - **Node Kunci yang Digunakan**: Webhook, Edit Fields (Set), Respond to Webhook.
-- **Logika Alur Kerja**: 
+- **Logika Alur Kerja**:
   1. *Workflow* dipicu (*trigger*) ketika node **Webhook** menerima permintaan HTTP POST pada endpoint path `P1-test` yang memuat parameter data `Nama` dan `Pesan`.
   2. Data payload tersebut diteruskan ke node **Edit Fields** untuk diolah, yaitu menetapkan nilai status `SUCCESS EUY!` dan merangkai balasan dinamis `Terima kasih {{ $json.body.Nama }} , {{ $json.body.Pesan }}`.
   3. Node **Respond to Webhook** mengirimkan hasil olahan data tersebut kembali secara instan sebagai HTTP response kepada pemanggil webhook dengan status sukses.

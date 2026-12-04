@@ -5,7 +5,7 @@
 - **NIM**: 260611006
 - **Program Studi**: Teknik Informatika
 - **Username GitHub**: [@sheranurfarahalfunissa-sudo](https://github.com/sheranurfarahalfunissa-sudo)
-- **URL Repositori Tugas**: https://github.com/sheranurfarahalfunissa-sudo/GDGoC-n8n-StudyJam-AI
+- **URL Repositori Tugas**: [https://github.com/sheranurfarahalfunissa-sudo/GDGoC-n8n-StudyJam-AI](https://github.com/sheranurfarahalfunissa-sudo/GDGoC-n8n-StudyJam-AI)
 
 ---
 
@@ -14,10 +14,10 @@
 | Pertemuan | Topik Tugas | Tautan File Workflow (.json) | Bukti Eksekusi (Screenshot) | Status |
 | :---: | :--- | :---: | :---: | :---: |
 | **P1** | Pengenalan n8n & Workflow Automation Dasar | [P1_Shera_Nurfarah_Al_Funissa.json](https://github.com/sheranurfarahalfunissa-sudo/GDGoC-n8n-StudyJam-AI/blob/main/Pertemuan-01/P1_Shera_Nurfarah_Al_Funissa.json) | [Bukti 1](https://github.com/sheranurfarahalfunissa-sudo/GDGoC-n8n-StudyJam-AI/blob/main/Pertemuan-01/P1_Shera_Nurfarah_Al_Funissa.jpg) • [Bukti 2](https://github.com/sheranurfarahalfunissa-sudo/GDGoC-n8n-StudyJam-AI/blob/main/Pertemuan-01/P1_Shera_Nurfarah_Al_Funissa_2.png) • [Bukti 3](https://github.com/sheranurfarahalfunissa-sudo/GDGoC-n8n-StudyJam-AI/blob/main/Pertemuan-01/P1_Shera_Nurfarah_Al_Funissa_3.png) | Selesai |
-| **P2** | Webhook Triggers & Data Transformation | Belum | Belum | Belum |
-| **P3** | Advanced API Integration & Error Handling | Belum | Belum | Belum |
-| **P4** | AI Agent & LLM Chain Automation di n8n | Belum | Belum | Belum |
-| **P5** | Capstone Final Project: Smart Autonomous AI | Belum | Belum | Belum |
+| **P2** | Webhook Triggers & Data Transformation | - | - | Belum |
+| **P3** | Advanced API Integration & Error Handling | - | - | Belum |
+| **P4** | AI Agent & LLM Chain Automation di n8n | - | - | Belum |
+| **P5** | Capstone Final Project: Smart Autonomous AI | - | - | Belum |
 
 ---
 

@@ -22,12 +22,9 @@
 ---
 
 ## 💡 Ringkasan & Solusi Otomasi (Workflow Highlights)
-Tuliskan penjelasan singkat mengenai alur kerja yang telah kamu bangun:
-- **Tujuan Workflow**: (Menjelaskan masalah apa yang diselesaikan oleh otomasi n8n ini)
-- **Node Kunci yang Digunakan**: (Contoh: Webhook, HTTP Request, OpenAI Chat Model, Google Sheets, Gmail, Code Node)
-- **Logika Alur Kerja**: (Ceritakan secara ringkas bagaimana data diterima, diproses, dan dikirimkan ke target output)
+Belum diisi.
 
 ---
 
 ## 🌟 Refleksi & Kesan Belajar
-(Ceritakan pengalaman, kendala menarik yang berhasil kamu selesaikan, atau pesan kesan selama mengikuti n8n AI & Automation Study Jam bersama GDGoC Widyatama)
+Belum diisi.

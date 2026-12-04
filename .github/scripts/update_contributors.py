@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
-"""Auto-update CONTRIBUTORS.md table when an n8n Study Jam submission PR is merged.
+"""Auto-update CONTRIBUTORS.md from the clean submissions/ folder.
 
-This script parses the submissions/ folder to dynamically maintain
-a sequential, verified, and conflict-free contributor directory in CONTRIBUTORS.md.
+The script rebuilds the contributor table directly from ``submissions/*.md``.
+It never relies on old table rows, so stale/duplicate rows cannot survive.
+
+Deduplication is layered, in this order:
+1. NIM          -> metadata ``**NIM**`` or the numeric filename prefix (``^\\d+``)
+2. GitHub user  -> normalized lowercase, without ``@`` or URL wrappers
+3. Full name    -> normalized lowercase, punctuation/spaces collapsed
 
 Architect & Infrastructure:
 - Dyaksa (@xdyaksa) - Tech Team & Study Jam Lead (https://github.com/xdyaksa)
@@ -12,156 +17,155 @@ Architect & Infrastructure:
 from __future__ import annotations
 
 from dataclasses import dataclass
-import json
-import os
 from pathlib import Path
 import re
 import sys
-from typing import Dict, List, Optional, Set, Tuple
+from typing import List, Optional, Tuple
 
 
 @dataclass
 class Contributor:
-    """Represents a verified contributor entry in the table."""
+    """A single contributor entry shown in CONTRIBUTORS.md."""
+
     name: str
     username: str
     path: str
+    nim: str = ""
     status: str = "Verified"
 
     @property
     def user_link(self) -> str:
-        """Formats the username into a clean markdown link."""
-        if not self.username or self.username.strip() == "-":
+        """Return exactly ``[@username](https://github.com/username)`` or ``-``."""
+        username = normalize_username(self.username)
+        if not username:
             return "-"
-        if self.username.startswith("[@") or (self.username.startswith("[") and "github.com" in self.username):
-            return self.username
-        clean = self.username.strip().lstrip("@")
-        return f"[@{clean}](https://github.com/{clean})" if clean else "-"
+        return f"[@{username}](https://github.com/{username})"
 
     @property
     def path_link(self) -> str:
-        """Formats the path into a relative markdown link."""
-        if self.path.startswith("["):
-            return self.path
         return f"[{self.path}]({self.path})"
 
     def to_markdown_row(self, index: int) -> str:
-        """Returns the formatted markdown table row."""
         return (
             f"| {index} | {self.name} | {self.user_link} | "
             f"{self.path_link} | {self.status} |"
         )
 
 
-@dataclass
-class PRMetadata:
-    """Metadata extracted from the GitHub pull_request webhook payload."""
-    name: Optional[str] = None
-    username: Optional[str] = None
-    title: str = ""
+# ---------------------------------------------------------------------------
+# Normalization helpers
+# ---------------------------------------------------------------------------
+
+GITHUB_URL_RE = re.compile(
+    r"github\.com[/:]([A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))(?=[/?#\s)]|$)",
+    re.IGNORECASE,
+)
+AT_USER_RE = re.compile(r"(?<![\w/])@([A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))")
+PLAIN_USER_RE = re.compile(r"^([A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))$")
+
+INVALID_USERNAMES = {
+    "",
+    "-",
+    "username",
+    "username-anda",
+    "nama",
+    "name",
+    "github",
+    "url",
+    "repositori",
+    "tugas",
+    "submission",
+    "submissions",
+}
 
 
-# Parsing Utilities
+def normalize_username(raw: Optional[str]) -> str:
+    """Extract a pure GitHub username from many input shapes.
 
-def parse_gitmodules(path: Path) -> Dict[str, Dict[str, str]]:
-    """Parses .gitmodules file into a mapping of submodule name -> properties."""
-    if not path.is_file():
-        return {}
+    Handles ``[@user](https://github.com/user)``, ``https://github.com/user``,
+    ``@user``, ``user`` and malformed values such as
+    ``@miw30(https://github.com/miw30)`` or
+    ``- **URL Repositori Tugas**:``.
+    """
+    if not raw:
+        return ""
 
-    submodules: Dict[str, Dict[str, str]] = {}
-    current_key: Optional[str] = None
+    text = str(raw).strip().strip("`").strip()
+    if not text:
+        return ""
 
-    for line in path.read_text(encoding="utf-8").splitlines():
-        line = line.strip()
-        match = re.match(r'\[submodule\s+"([^"]+)"\]', line)
-        if match:
-            current_key = match.group(1)
-            submodules[current_key] = {}
-            continue
-
-        if current_key and "=" in line:
-            prop, _, value = line.partition("=")
-            submodules[current_key][prop.strip()] = value.strip()
-
-    return submodules
-
-
-def extract_pr_metadata() -> Optional[PRMetadata]:
-    """Reads PR title and description from GITHUB_EVENT_PATH if available."""
-    event_path = os.environ.get("GITHUB_EVENT_PATH")
-    if not event_path or not Path(event_path).is_file():
-        return None
-
-    try:
-        with open(event_path, "r", encoding="utf-8") as f:
-            event = json.load(f)
-
-        pr = event.get("pull_request")
-        if not pr:
-            return None
-
-        title = pr.get("title", "")
-        body = pr.get("body") or ""
-        username = pr.get("user", {}).get("login")
-
-        # 1. Try parsing full name from PR description: * **Nama Lengkap**: Dyaksa
-        name_match = re.search(
-            r"\*\*\s*Nama Lengkap\s*\*\*:\s*([^\r\n<]+)", body, re.IGNORECASE
+    # Reject leftover template labels instead of turning them into usernames.
+    lowered = text.lower()
+    if any(
+        marker in lowered
+        for marker in (
+            "url repositori",
+            "nama lengkap",
+            "program studi",
+            "username github",
+            "username-anda",
+            "<",
+            ">",
         )
-        name = name_match.group(1).strip() if name_match else None
-        if name and (name.startswith("(") and name.endswith(")")):
-            name = None
+    ):
+        return ""
 
-        # 2. Fallback to PR title: "Submission n8n Study Jam - 10121001 - Dyaksa"
-        if not name and "-" in title:
-            parts = [p.strip() for p in title.split("-")]
-            if len(parts) >= 2 and "submission" in parts[0].lower():
-                candidate = parts[-1].strip()
-                if candidate and not candidate.startswith("<") and not candidate.startswith("["):
-                    name = candidate
+    # 1. Prefer an explicit GitHub URL (also handles @user(https://...)).
+    match = GITHUB_URL_RE.search(text)
+    if match:
+        candidate = match.group(1)
+        return "" if candidate.lower() in INVALID_USERNAMES else candidate
 
-        return PRMetadata(name=name, username=username, title=title)
-    except Exception as err:
-        print(f"Notice: Unable to parse PR metadata: {err}", file=sys.stderr)
-        return None
+    # 2. Then an @mention.
+    match = AT_USER_RE.search(text)
+    if match:
+        candidate = match.group(1)
+        return "" if candidate.lower() in INVALID_USERNAMES else candidate
 
+    # 3. Finally a bare username token.
+    cleaned = text.strip().strip("()[]<>.,;:").lstrip("@").strip()
+    match = PLAIN_USER_RE.match(cleaned)
+    if match:
+        candidate = match.group(1)
+        return "" if candidate.lower() in INVALID_USERNAMES else candidate
 
-def extract_metadata_from_markdown(path: Path) -> Tuple[Optional[str], Optional[str]]:
-    """Extracts Name and GitHub username directly from a submission .md file."""
-    try:
-        text = path.read_text(encoding="utf-8")
-        name_match = re.search(r"[-*]\s*\*\*Nama Lengkap\*\*:\s*([^\r\n<]+)", text, re.IGNORECASE)
-        name = name_match.group(1).strip() if name_match else None
-        if name and (name.startswith("[") and name.endswith("]")):
-            name = None
-
-        user_match = re.search(r"[-*]\s*\*\*Username GitHub\*\*:\s*([^\r\n<]+)", text, re.IGNORECASE)
-        username = user_match.group(1).strip() if user_match else None
-        if username and (username.startswith("[@username") or "@username-anda" in username):
-            username = None
-
-        return name, username
-    except Exception as err:
-        print(f"Notice: Unable to read markdown {path}: {err}", file=sys.stderr)
-        return None, None
+    return ""
 
 
-def format_name_from_path(path_str: str) -> str:
-    """Converts filename/slug (e.g. '10121001_Dyaksa.md') into Title Case ('Dyaksa')."""
-    stem = Path(path_str).stem
-    # Remove leading NIM if present (digits followed by underscore or dash)
-    stem = re.sub(r"^\d+[-_]", "", stem)
-    words = stem.replace("_", "-").split("-")
-    return " ".join(word.capitalize() for word in words if word)
+def normalize_name(raw: Optional[str]) -> str:
+    """Normalize a full name for deduplication/display."""
+    if not raw:
+        return ""
+    name = re.sub(r"<!--.*?-->", " ", str(raw), flags=re.DOTALL)
+    name = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", name)
+    name = re.sub(r"[*_`#>]", " ", name)
+    name = re.sub(r"\s+", " ", name).strip(" -|")
+    if name.startswith("(") and name.endswith(")"):
+        name = name[1:-1].strip()
+    return name
 
 
-def extract_username_from_url(url: str) -> str:
-    """Extracts GitHub username from HTTPS or SSH Git clone URL."""
-    match = re.search(r"github\.com[/:]([^/]+)/", url)
-    return match.group(1) if match else ""
+def name_key(raw: Optional[str]) -> str:
+    """Normalized name used only as the lowest-priority dedup key."""
+    name = normalize_name(raw).lower()
+    name = re.sub(r"[^a-z0-9]+", "", name)
+    return name
 
 
-# Markdown Table Handling
+def username_key(raw: Optional[str]) -> str:
+    return normalize_username(raw).lower()
+
+
+def nim_key(raw: Optional[str]) -> str:
+    if not raw:
+        return ""
+    match = re.search(r"\d+", str(raw))
+    return match.group(0) if match else ""
+
+
+# ---------------------------------------------------------------------------
+# Markdown parsing
+# ---------------------------------------------------------------------------
 
 TABLE_HEADER_REGEX = re.compile(
     r"(\|[\t ]*No[\t ]*\|[\t ]*Nama Lengkap[\t ]*\|[\t ]*Username GitHub[\t ]*\|"
@@ -171,10 +175,58 @@ TABLE_HEADER_REGEX = re.compile(
 )
 
 
+def parse_metadata(path: Path) -> Tuple[str, str, str]:
+    """Extract (name, username, nim) from a submission markdown file."""
+    try:
+        text = path.read_text(encoding="utf-8")
+    except Exception as err:  # pragma: no cover - defensive
+        print(f"Notice: unable to read {path}: {err}", file=sys.stderr)
+        text = ""
+
+    name_match = re.search(
+        r"^[\s>*\-]*\*\*Nama(?: Lengkap)?\*\*\s*:\s*(.+)$",
+        text,
+        re.IGNORECASE | re.MULTILINE,
+    )
+    nim_match = re.search(
+        r"^[\s>*\-]*\*\*NIM\*\*\s*:\s*(.+)$",
+        text,
+        re.IGNORECASE | re.MULTILINE,
+    )
+    user_match = re.search(
+        r"^[\s>*\-]*\*\*Username GitHub\*\*\s*:\s*(.+)$",
+        text,
+        re.IGNORECASE | re.MULTILINE,
+    )
+    repo_match = re.search(
+        r"^[\s>*\-]*\*\*URL Repositori Tugas\*\*\s*:\s*(.+)$",
+        text,
+        re.IGNORECASE | re.MULTILINE,
+    )
+
+    name = normalize_name(name_match.group(1)) if name_match else ""
+    nim = nim_key(nim_match.group(1)) if nim_match else ""
+    username = normalize_username(user_match.group(1)) if user_match else ""
+
+    # Fallback 1: infer username from the repository URL.
+    if not username and repo_match:
+        username = normalize_username(repo_match.group(1))
+
+    # Fallback 2: filename prefix + filename-derived name.
+    stem = path.stem
+    file_nim = re.match(r"^(\d+)", stem)
+    if not nim and file_nim:
+        nim = file_nim.group(1)
+    if not name:
+        name = normalize_name(re.sub(r"^\d+[-_]+", "", stem).replace("_", " "))
+
+    return name or stem, username, nim
+
+
 def parse_contributors_markdown(
     content: str,
 ) -> Tuple[str, List[Contributor], str]:
-    """Splits CONTRIBUTORS.md into (prefix, existing_entries, suffix)."""
+    """Split CONTRIBUTORS.md into (prefix, old_entries, suffix)."""
     match = TABLE_HEADER_REGEX.search(content)
     if not match:
         raise ValueError("Could not locate contributors table in CONTRIBUTORS.md")
@@ -196,23 +248,22 @@ def parse_contributors_markdown(
         else:
             suffix_lines.append(line)
 
-    contributors: List[Contributor] = []
+    old_entries: List[Contributor] = []
     for line in table_lines:
         cols = [col.strip() for col in line.split("|")]
-        # Cols: [empty, No, Nama, Username, Path, Status, empty]
         if len(cols) >= 6:
             no, name, username, path_raw, status = (
-                cols[1], cols[2], cols[3], cols[4], cols[5]
+                cols[1],
+                cols[2],
+                cols[3],
+                cols[4],
+                cols[5],
             )
-
-            # Ignore placeholder template rows
             if "Nama Kamu" in name or "(Nomor)" in no or "Nama Lengkap Anda" in name:
                 continue
-
             path_match = re.search(r"\[([^\]]+)\]", path_raw)
             clean_path = path_match.group(1) if path_match else path_raw
-
-            contributors.append(
+            old_entries.append(
                 Contributor(
                     name=name,
                     username=username,
@@ -221,120 +272,120 @@ def parse_contributors_markdown(
                 )
             )
 
-    suffix_text = "".join(suffix_lines).strip()
-    return prefix, contributors, suffix_text
+    return prefix, old_entries, "".join(suffix_lines).strip()
 
 
-# Main Synchronization Logic
+# ---------------------------------------------------------------------------
+# Main synchronization
+# ---------------------------------------------------------------------------
+
+def _same_participant(left: Contributor, right: Contributor) -> bool:
+    """Layered identity check: NIM > username > name.
+
+    A lower-priority key only merges when it does not contradict a stronger
+    identifier. For example, two different NIMs are never merged just because
+    the names happen to be similar.
+    """
+    left_nim = nim_key(left.nim)
+    right_nim = nim_key(right.nim)
+    left_user = username_key(left.username)
+    right_user = username_key(right.username)
+    left_name = name_key(left.name)
+    right_name = name_key(right.name)
+
+    if left_nim and right_nim:
+        return left_nim == right_nim
+
+    if left_user and right_user and left_user == right_user:
+        return True
+
+    if left_nim or right_nim or left_user or right_user:
+        # A name alone is too weak once a NIM/username exists on either side.
+        return False
+
+    return bool(left_name and left_name == right_name)
+
+
+def _merge_contributor(existing: Contributor, new: Contributor) -> None:
+    if len(normalize_name(existing.name)) < len(normalize_name(new.name)):
+        existing.name = new.name
+    if not normalize_username(existing.username) and new.username:
+        existing.username = new.username
+    if not existing.nim and new.nim:
+        existing.nim = new.nim
+    # Prefer the filename that starts with the participant's NIM.
+    if existing.nim and new.path.startswith(f"submissions/{existing.nim}_"):
+        existing.path = new.path
+
+
+def scan_submissions(submissions_dir: Path) -> List[Contributor]:
+    """Scan only clean ``submissions/*.md`` files (never folders/submodules)."""
+    contributors: List[Contributor] = []
+
+    if not submissions_dir.is_dir():
+        return contributors
+
+    for path in sorted(submissions_dir.glob("*.md")):
+        if path.name.startswith("."):
+            continue
+
+        name, username, nim = parse_metadata(path)
+        entry = Contributor(
+            name=name,
+            username=username,
+            path=f"submissions/{path.name}",
+            nim=nim,
+            status="Verified",
+        )
+
+        existing = next(
+            (candidate for candidate in contributors if _same_participant(candidate, entry)),
+            None,
+        )
+        if existing is not None:
+            _merge_contributor(existing, entry)
+            continue
+
+        contributors.append(entry)
+
+    # Deterministic order: follow the cleaned submission filename order.
+    contributors.sort(key=lambda entry: (entry.path.casefold(), entry.name.casefold()))
+    return contributors
+
 
 def sync_contributors(root: Path) -> bool:
-    """Synchronizes CONTRIBUTORS.md with submission markdown files and directories."""
-    gitmodules_path = root / ".gitmodules"
+    """Rebuild CONTRIBUTORS.md directly from submissions/*.md."""
     contributors_path = root / "CONTRIBUTORS.md"
+    submissions_dir = root / "submissions"
 
     if not contributors_path.is_file():
         print(f"Error: {contributors_path} does not exist.", file=sys.stderr)
         return False
 
     content = contributors_path.read_text(encoding="utf-8")
-    prefix, entries, suffix = parse_contributors_markdown(content)
+    prefix, old_entries, suffix = parse_contributors_markdown(content)
+    entries = scan_submissions(submissions_dir)
 
-    registered_paths: Set[str] = {entry.path for entry in entries}
-    pr_meta = extract_pr_metadata()
-
-    # 1. Scan submissions/ directory for .md submission files and folders
-    submissions_dir = root / "submissions"
-    if submissions_dir.is_dir():
-        for item in sorted(submissions_dir.iterdir()):
-            if item.name.startswith("."):
-                continue
-
-            sub_path = f"submissions/{item.name}"
-            if sub_path in registered_paths:
-                continue
-
-            name: Optional[str] = None
-            username: Optional[str] = None
-
-            if item.is_file() and item.suffix.lower() == ".md":
-                md_name, md_user = extract_metadata_from_markdown(item)
-                name = md_name
-                username = md_user
-
-            if not name and pr_meta and pr_meta.name:
-                name = pr_meta.name
-            if not name:
-                name = format_name_from_path(sub_path)
-
-            if not username and pr_meta and pr_meta.username:
-                username = pr_meta.username
-            if not username:
-                username = "-"
-
-            entries.append(
-                Contributor(
-                    name=name,
-                    username=username,
-                    path=sub_path,
-                    status="Verified",
-                )
-            )
-            registered_paths.add(sub_path)
-
-    # 2. Process git submodules defined in .gitmodules (if any remain)
-    submodules = parse_gitmodules(gitmodules_path)
-    for sub_name, props in submodules.items():
-        sub_path = props.get("path", sub_name)
-        if sub_path in registered_paths:
-            continue
-
-        url = props.get("url", "")
-        username = (
-            pr_meta.username
-            if (pr_meta and pr_meta.username)
-            else extract_username_from_url(url)
-        )
-        name = (
-            pr_meta.name
-            if (pr_meta and pr_meta.name)
-            else format_name_from_path(sub_path)
-        )
-
-        entries.append(
-            Contributor(
-                name=name,
-                username=username,
-                path=sub_path,
-                status="Verified",
-            )
-        )
-        registered_paths.add(sub_path)
-
-    # 3. Build formatted markdown output
-    rows = [
-        entry.to_markdown_row(idx)
-        for idx, entry in enumerate(entries, start=1)
-    ]
-    if rows:
-        table_body = "\n".join(rows) + "\n\n"
-    else:
-        table_body = "\n"
-
+    rows = [entry.to_markdown_row(idx) for idx, entry in enumerate(entries, start=1)]
+    table_body = "\n".join(rows) + "\n\n" if rows else "\n"
     new_content = f"{prefix}{table_body}{suffix}\n"
 
     if new_content == content:
-        print("CONTRIBUTORS.md is already up to date.")
+        print(f"CONTRIBUTORS.md is already up to date ({len(entries)} contributors).")
         return False
 
     contributors_path.write_text(new_content, encoding="utf-8")
-    print(f"Success: Updated CONTRIBUTORS.md with {len(entries)} contributor(s).")
+    print(
+        f"Success: rebuilt CONTRIBUTORS.md with {len(entries)} unique contributor(s) "
+        f"(removed {max(0, len(old_entries) - len(entries))} stale/duplicate row(s))."
+    )
     return True
 
 
 def main() -> None:
     root = Path(__file__).resolve().parent.parent.parent
-    has_changes = sync_contributors(root)
-    sys.exit(0 if has_changes or True else 1)
+    sync_contributors(root)
+    sys.exit(0)
 
 
 if __name__ == "__main__":
