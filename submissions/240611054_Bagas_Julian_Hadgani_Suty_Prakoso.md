@@ -17,7 +17,7 @@
 | **P2** | Webhook Triggers & Data Transformation | [P2_Bagas.json](https://github.com/bagasjuliannn/GDGoC-n8n-StudyJam/blob/main/P2_Bagas.json) | [P2_Bagas.png](https://github.com/bagasjuliannn/GDGoC-n8n-StudyJam/blob/main/P2_Bagas.png) | Selesai |
 | **P3** | Advanced API Integration & Error Handling | [P3_Bagas.json](https://github.com/bagasjuliannn/GDGoC-n8n-StudyJam/blob/main/P3_Bagas.json) | [P3_Bagas.png](https://github.com/bagasjuliannn/GDGoC-n8n-StudyJam/blob/main/P3_Bagas.png) | Selesai |
 | **P4** | AI Agent & LLM Chain Automation di n8n | [P4_Bagas.json](https://github.com/bagasjuliannn/GDGoC-n8n-StudyJam/blob/main/P4_Bagas.json) | [P4_Bagas.png](https://github.com/bagasjuliannn/GDGoC-n8n-StudyJam/blob/main/P4_Bagas.png) | Selesai |
-| **P5** | Capstone Final Project: Smart Autonomous AI | - | - | Belum |
+| **P5** | Capstone Final Project: Smart Autonomous AI | [P5_Bagas.json](https://github.com/bagasjuliannn/GDGoC-n8n-StudyJam/blob/main/P5_Bagas.json) | [P5_Bagas.jpg](https://github.com/bagasjuliannn/GDGoC-n8n-StudyJam/blob/main/P5_Bagas.jpg) | Selesai |
 
 ---
 
