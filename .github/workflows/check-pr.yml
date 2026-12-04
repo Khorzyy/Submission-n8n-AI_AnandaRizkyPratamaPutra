@@ -1,39 +1,29 @@
-name: Cek Submission PR
-on:
-  pull_request:
-    types: [opened, synchronize]
-
-jobs:
-  validate:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
+- name: Checkout code
+        uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0
 
-      - name: Validasi File JSON & Screenshot
+      - name: Validate submission PR
         run: |
           CHANGED=$(git diff --name-only HEAD^ HEAD)
           echo "File yang diubah:"
           echo "$CHANGED"
 
-          # 1. Cek wajib ada file .json
-          JSON_FILES=$(echo "$CHANGED" | grep '\.json$' || true)
-          if [ -z "$JSON_FILES" ]; then
-            echo "❌ Gagal: Belum ada file workflow .json di PR ini!"
+          SUBMISSIONS=$(echo "$CHANGED" | grep -E '^submissions/[^/]+\.md$' || true)
+          if [ -z "$SUBMISSIONS" ]; then
+            echo "❌ Gagal: Belum ada file submission markdown (submissions/NIM_Nama.md) di PR ini!"
             exit 1
           fi
 
-          # 2. Cek format JSON valid (tidak rusak/kosong)
-          for f in $JSON_FILES; do
-            python3 -m json.tool "$f" > /dev/null || { echo "❌ File $f bukan JSON valid!"; exit 1; }
+          for f in $SUBMISSIONS; do
+            if [ ! -s "$f" ]; then
+              echo "❌ File $f kosong!"
+              exit 1
+            fi
+            if ! grep -qE 'https://github\.com/[^[:space:])]+' "$f"; then
+              echo "❌ File $f belum menyertakan URL repositori GitHub!"
+              exit 1
+            fi
           done
-
-          # 3. Cek wajib ada gambar/screenshot
-          IMG_FILES=$(echo "$CHANGED" | grep -iE '\.(png|jpg|jpeg|webp)$' || true)
-          if [ -z "$IMG_FILES" ]; then
-            echo "❌ Gagal: Belum ada file screenshot (.png/.jpg)!"
-            exit 1
-          fi
 
           echo "✅ Lolos pengecekan otomatis!"
